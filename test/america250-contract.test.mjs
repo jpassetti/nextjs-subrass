@@ -26,6 +26,16 @@ test("America 250 public routes and artwork exist", () => {
  ]) assert.equal(existsSync(path.join(root, file)), true, `${file} should exist`);
 });
 
+test("America 250 is excluded from homepage and concerts overview cards", () => {
+ const home = source("app/page.tsx");
+ const concerts = source("app/concerts/page.tsx");
+ const utilities = source("lib/utilities.js");
+
+ assert.match(utilities, /export function isAmerica250Concert/);
+ assert.match(home, /if \(isAmerica250Concert\(node\)\) return false/);
+ assert.match(concerts, /filter\(\(\{ node \}\) => !isAmerica250Concert\(node\)\)/);
+});
+
 test("America 250 promotions page publishes downloadable and shareable assets", () => {
  const landing = source("app/concerts/america250/page.tsx");
  const promotions = source("app/concerts/america250/promotions/page.tsx");

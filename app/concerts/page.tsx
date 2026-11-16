@@ -7,7 +7,7 @@ import Layout from "../../components/layout";
 import Paragraph from "../../components/paragraph";
 import Section from "../../components/section";
 import { getAllConcerts } from "../../lib/api";
-import { getConcertDate, getConcertPagePath } from "../../lib/utilities";
+import { getConcertDate, getConcertPagePath, isAmerica250Concert } from "../../lib/utilities";
 import styles from "./concerts.module.scss";
 import { ensembleImage16x9 } from "../../lib/site-images";
 
@@ -53,11 +53,12 @@ function getCurrentAcademicYear() {
 
 export default async function ConcertsPage() {
  const concertsData = await getAllConcerts();
+ const standardConcerts = concertsData?.filter(({ node }) => !isAmerica250Concert(node)) || [];
  const currentAcademicYear = getCurrentAcademicYear();
  const now = new Date();
 
  const concertsByAcademicYear =
-  concertsData?.reduce((accumulator, concert) => {
+  standardConcerts.reduce((accumulator, concert) => {
    const yearNode = concert.node.academicYears?.edges?.[0]?.node;
    if (!yearNode?.name) {
     return accumulator;

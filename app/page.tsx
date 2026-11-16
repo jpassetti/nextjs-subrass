@@ -4,6 +4,7 @@ import Layout from "../components/layout";
 import Showcase from "../components/showcase";
 import { getAllConcerts } from "../lib/api";
 import { ensembleImage16x9 } from "../lib/site-images";
+import { isAmerica250Concert } from "../lib/utilities";
 
 export const metadata: Metadata = {
  title: "Syracuse University Brass Ensemble - Live Brass Music & Performances",
@@ -41,6 +42,7 @@ export default async function HomePage() {
  const today = new Date();
  const upcomingConcerts =
   concertsData?.filter(({ node }) => {
+   if (isAmerica250Concert(node)) return false;
    const concertDate = new Date(node.concertInformation.date);
    return concertDate >= today;
   }) || [];
