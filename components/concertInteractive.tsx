@@ -1,7 +1,7 @@
 // @ts-nocheck
 "use client";
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 import ButtonUI from './buttonui';
@@ -10,11 +10,41 @@ import ConcertSlider from './concertSlider';
 import Heading from './heading';
 import Row from './row';
 import Section from './section'
+import { getConcertDate } from '../lib/utilities';
 import styles from './concertInteractive.module.scss';
 
-const ConcertInteractive = ({ sectionTitle = "", label, concerts, listOnly = false }) => {
+const ConcertInteractive = ({ sectionTitle = "", label, concerts, listOnly = false, removeExpiredConcerts = false }) => {
     const [displayAsList, setDisplayAsList] = useState(listOnly);
+    const [visibleConcerts, setVisibleConcerts] = useState(concerts);
     const reduceMotion = useReducedMotion();
+
+    useEffect(() => {
+        if (!removeExpiredConcerts) return;
+
+        let timeoutId;
+        const updateConcerts = () => {
+            const now = Date.now();
+            const upcomingConcerts = concerts.filter(({ node }) => {
+                return new Date(getConcertDate(node)).getTime() >= now;
+            });
+            setVisibleConcerts(upcomingConcerts);
+
+            const nextExpiry = upcomingConcerts.reduce((nearest, { node }) => {
+                const concertTime = new Date(getConcertDate(node)).getTime();
+                return Number.isFinite(concertTime) ? Math.min(nearest, concertTime) : nearest;
+            }, Number.POSITIVE_INFINITY);
+
+            if (Number.isFinite(nextExpiry)) {
+                const delay = Math.min(Math.max(nextExpiry - Date.now() + 1, 0), 2147483647);
+                timeoutId = window.setTimeout(updateConcerts, delay);
+            }
+        };
+
+        updateConcerts();
+        return () => window.clearTimeout(timeoutId);
+    }, [concerts, removeExpiredConcerts]);
+
+    const displayedConcerts = removeExpiredConcerts ? visibleConcerts : concerts;
 
     return <Section>
         <Row justifyContent="space-between" alignItems="center" marginTop={2}>
@@ -39,7 +69,7 @@ const ConcertInteractive = ({ sectionTitle = "", label, concerts, listOnly = fal
                 </div>
             ) : null}
         </Row>
-		{concerts.length === 0 ? null : (
+		{displayedConcerts.length === 0 ? null : (
 			<AnimatePresence initial={false} mode="wait">
 				<motion.div
 					key={displayAsList ? "list" : "slider"}
@@ -49,9 +79,9 @@ const ConcertInteractive = ({ sectionTitle = "", label, concerts, listOnly = fal
 					transition={{ duration: reduceMotion ? 0 : .2, ease: "easeOut" }}
 				>
 					{displayAsList ? (
-						<ConcertList concerts={concerts} />
+						<ConcertList concerts={displayedConcerts} />
 					) : (
-						<ConcertSlider concerts={concerts} />
+						<ConcertSlider concerts={displayedConcerts} />
 					)}
 				</motion.div>
 			</AnimatePresence>

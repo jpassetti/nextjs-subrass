@@ -7,7 +7,7 @@ import Layout from "../../components/layout";
 import Paragraph from "../../components/paragraph";
 import Section from "../../components/section";
 import { getAllConcerts } from "../../lib/api";
-import { getConcertDate, getConcertPagePath, isAmerica250Concert } from "../../lib/utilities";
+import { getConcertDate, getConcertPagePath } from "../../lib/utilities";
 import styles from "./concerts.module.scss";
 import { ensembleImage16x9 } from "../../lib/site-images";
 
@@ -53,12 +53,11 @@ function getCurrentAcademicYear() {
 
 export default async function ConcertsPage() {
  const concertsData = await getAllConcerts();
- const standardConcerts = concertsData?.filter(({ node }) => !isAmerica250Concert(node)) || [];
  const currentAcademicYear = getCurrentAcademicYear();
  const now = new Date();
 
  const concertsByAcademicYear =
-  standardConcerts.reduce((accumulator, concert) => {
+  concertsData?.reduce((accumulator, concert) => {
    const yearNode = concert.node.academicYears?.edges?.[0]?.node;
    if (!yearNode?.name) {
     return accumulator;
@@ -74,17 +73,17 @@ export default async function ConcertsPage() {
 
  const currentYearConcerts = concertsByAcademicYear[currentAcademicYear] || [];
  const currentYearUpcomingConcerts = currentYearConcerts.filter(({ node }) => {
-  return new Date(node.concertInformation.date) >= now;
+  return new Date(getConcertDate(node)) >= now;
  });
 
  const currentYearPastConcerts = currentYearConcerts
   .filter(({ node }) => {
-   return new Date(node.concertInformation.date) < now;
+   return new Date(getConcertDate(node)) < now;
   })
   .sort((a, b) => {
    return (
-    new Date(b.node.concertInformation.date).getTime() -
-    new Date(a.node.concertInformation.date).getTime()
+    new Date(getConcertDate(b.node)).getTime() -
+    new Date(getConcertDate(a.node)).getTime()
    );
   });
 

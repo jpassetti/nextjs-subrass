@@ -51,7 +51,12 @@ export default async function HomePage() {
  return (
   <Layout>
    <Showcase />
-   <ConcertInteractive concerts={upcomingConcerts} sectionTitle="Upcoming Concerts" label={upcomingAcademicYear} />
+   <ConcertInteractive
+    concerts={upcomingConcerts}
+    sectionTitle="Upcoming Concerts"
+    label={upcomingAcademicYear}
+    removeExpiredConcerts
+   />
   </Layout>
  );
 }
