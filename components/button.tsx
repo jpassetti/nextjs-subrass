@@ -4,6 +4,7 @@ import styles from "./button.module.scss";
 type SharedProps = {
  children: ReactNode;
  className?: string;
+ variant?: "primary";
 };
 
 type LinkProps = SharedProps &
@@ -19,13 +20,14 @@ type NativeButtonProps = SharedProps &
 type ButtonProps = LinkProps | NativeButtonProps;
 
 export default function Button(props: ButtonProps) {
- const className = [styles.button, props.className].filter(Boolean).join(" ");
+ const { variant, className: customClassName, ...elementProps } = props;
+ const className = [styles.button, variant && styles[variant], customClassName].filter(Boolean).join(" ");
 
- if (props.href) {
-  const { children, href, className: _className, ...anchorProps } = props;
+ if (elementProps.href) {
+  const { children, href, ...anchorProps } = elementProps;
   return <a {...anchorProps} className={className} href={href}>{children}</a>;
  }
 
- const { children, className: _className, type = "button", ...buttonProps } = props as NativeButtonProps;
+ const { children, type = "button", ...buttonProps } = elementProps as Omit<NativeButtonProps, "className" | "variant">;
  return <button {...buttonProps} className={className} type={type}>{children}</button>;
 }

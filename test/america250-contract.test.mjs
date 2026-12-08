@@ -384,11 +384,12 @@ test("database and admin tools retain parent and instructor contact fields", () 
  assert.match(admin, /row\.teacher_phone/);
 });
 
-test("navigation, redirects, and sitemap point to canonical America 250 routes", () => {
+test("navigation features Horns and Harmonies while America 250 keeps its canonical routes", () => {
  const nav = source("components/nav.tsx");
  const config = source("next.config.js");
  const sitemap = source("app/sitemap.ts");
- assert.match(nav, /title: "America 250"[\s\S]*path: "\/concerts\/america250"/);
+ assert.match(nav, /title: "Horns and Harmonies"[\s\S]*path: "\/concerts\/2026-27\/dec13-horns-and-harmonies-concert"/);
+ assert.doesNotMatch(nav, /title: "America 250"/);
  assert.doesNotMatch(nav, /title: "Master Class"/);
  assert.match(config, /source: '\/master-class'[\s\S]*destination: '\/concerts\/america250\/master-class'/);
  assert.match(config, /celebrate-americas-250th-anniversary-concert'[\s\S]*destination: '\/concerts\/america250'/);

@@ -1,4 +1,6 @@
 import ConcertInteractive from "../components/concertInteractive";
+import HornsAndHarmoniesPromo from "../components/horns-and-harmonies-promo";
+import { promoEnd } from "../lib/horns-and-harmonies-event";
 import type { Metadata } from "next";
 import Layout from "../components/layout";
 import Showcase from "../components/showcase";
@@ -51,6 +53,7 @@ export default async function HomePage() {
  return (
   <Layout>
    <Showcase />
+   <HornsAndHarmoniesPromo initiallyActive={today.getTime() < promoEnd} />
    <ConcertInteractive
     concerts={upcomingConcerts}
     sectionTitle="Upcoming Concerts"

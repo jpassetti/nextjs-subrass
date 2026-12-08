@@ -35,3 +35,15 @@
 		opacity: .6;
 	}
 }
+
+.button.primary {
+	background: variables.$color__orange;
+	border-color: variables.$color__orange;
+	color: variables.$color__blue;
+
+	&:hover,
+	&:focus-visible {
+		background: white;
+		border-color: white;
+	}
+}

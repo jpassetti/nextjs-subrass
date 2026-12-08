@@ -34,8 +34,8 @@ const navLinks = [
   path: "/contact",
  },
  {
-  title: "America 250",
-  path: "/concerts/america250",
+  title: "Horns and Harmonies",
+  path: "/concerts/2026-27/dec13-horns-and-harmonies-concert",
  },
 ];
 

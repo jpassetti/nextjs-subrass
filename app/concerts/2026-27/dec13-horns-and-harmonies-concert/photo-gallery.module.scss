@@ -1,0 +1,54 @@
+@use "../../../../styles/variables";
+
+.grid {
+ display: grid;
+ gap: 1rem;
+ grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+
+ a:focus-visible {
+  outline: 3px solid variables.$color__orange;
+  outline-offset: 3px;
+ }
+}
+
+.thumbnail {
+ display: block;
+ width: 100%;
+ height: auto;
+}
+
+.lightbox {
+ position: fixed;
+ inset: 0;
+ margin: auto;
+ width: min(70rem, calc(100% - 2rem));
+ max-height: calc(100dvh - 2rem);
+ overflow: auto;
+ padding: clamp(.75rem, 2vw, 1.5rem);
+ border: 0;
+ background: white;
+ color: variables.$color__blue;
+ text-align: center;
+
+ &::backdrop { background: rgba(0, 0, 0, .85); }
+
+ figure { margin: .75rem 0; }
+ figcaption { margin-top: .75rem; }
+}
+
+.largePhoto {
+ display: block;
+ width: 100%;
+ height: auto;
+ max-height: 65dvh;
+ object-fit: contain;
+}
+
+.toolbar,
+.navigation {
+ display: flex;
+ gap: .75rem;
+}
+
+.toolbar { justify-content: flex-end; }
+.navigation { justify-content: center; }
