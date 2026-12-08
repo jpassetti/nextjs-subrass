@@ -30,6 +30,10 @@ const navLinks = [
   path: "/ensembles",
  },
  {
+  title: "FAQ",
+  path: "/faq",
+ },
+ {
   title: "Contact",
   path: "/contact",
  },

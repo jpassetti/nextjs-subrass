@@ -1,0 +1,95 @@
+@use "../../styles/variables";
+
+.page {
+ color: variables.$color__blue;
+ font-family: variables.$font__sherman_sans;
+ max-width: 72rem;
+ margin-inline: auto;
+}
+
+.hero {
+ display: grid;
+ background: variables.$color__blue;
+ border-top: .3rem solid variables.$color__orange;
+ color: white;
+ margin-block: 1.25rem;
+
+ @media (min-width: 64rem) {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+ }
+}
+
+.intro {
+ display: grid;
+ align-content: center;
+ gap: 1rem;
+ padding: clamp(1.25rem, 3vw, 3rem);
+
+ p { color: inherit; text-wrap: pretty; }
+}
+
+.page h1,
+.page h2 {
+ font-family: variables.$font__sherman_serif;
+ font-weight: 400;
+ text-wrap: balance;
+}
+
+.page h1 {
+ font-size: clamp(2rem, 4vw, 3.5rem);
+ line-height: 1.12;
+}
+
+.page h2 {
+ font-size: clamp(1.55rem, 3vw, 2.15rem);
+}
+
+.image {
+ display: block;
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+}
+
+.topics {
+ display: flex;
+ flex-wrap: wrap;
+ gap: .5rem 1.25rem;
+ padding: .85rem 0;
+ border-block: 1px solid variables.$color__gray__light;
+}
+
+.topics a,
+.answer a {
+ color: inherit;
+ font-weight: 700;
+ text-decoration-color: variables.$color__orange;
+ text-underline-offset: .2em;
+}
+
+.group {
+ margin-block: 2.5rem;
+ max-width: 52rem;
+ scroll-margin-top: 2rem;
+}
+
+.answer {
+ display: grid;
+ gap: .4rem;
+ padding: 1rem 0;
+ border-bottom: 1px solid variables.$color__gray__light;
+ scroll-margin-top: 2rem;
+
+ h3 { font-size: 1.15rem; font-weight: 700; text-wrap: pretty; }
+ p { text-wrap: pretty; }
+ a { justify-self: start; }
+}
+
+.contact {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: .75rem 1.25rem;
+ padding: 1.25rem;
+ background: variables.$color__orange_10;
+}
