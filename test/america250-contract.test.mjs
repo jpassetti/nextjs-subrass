@@ -243,6 +243,14 @@ test("concert page provides complete event SEO and social metadata", () => {
  assert.match(page, /mainEntityOfPage: CANONICAL_URL/);
 });
 
+test("dedicated event pages publish free structured-data offers", () => {
+ const hornsAndHarmonies = source("app/concerts/2026-27/dec13-horns-and-harmonies-concert/page.tsx");
+ const masterClass = source("app/concerts/america250/master-class/page.tsx");
+
+ assert.match(hornsAndHarmonies, /offers:\s*\{\s*"@type": "Offer",\s*url,\s*price: "0",\s*priceCurrency: "USD",\s*availability: "https:\/\/schema\.org\/InStock",\s*\}/);
+ assert.match(masterClass, /offers:\s*\{\s*"@type": "Offer",\s*url: CANONICAL_URL,\s*price: "0",\s*priceCurrency: "USD",\s*availability: "https:\/\/schema\.org\/InStock",\s*\}/);
+});
+
 test("concert sections use accessible contextual Font Awesome icons", () => {
  const page = source("app/concerts/america250/page.tsx");
  for (const icon of ["faLandmark", "faGraduationCap", "faBookOpen", "faCircleInfo"]) {

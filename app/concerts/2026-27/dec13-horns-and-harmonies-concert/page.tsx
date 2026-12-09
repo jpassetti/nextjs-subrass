@@ -153,6 +153,13 @@ export default function HornsAndHarmoniesPage() {
   eventStatus: "https://schema.org/EventScheduled",
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
   isAccessibleForFree: true,
+  offers: {
+   "@type": "Offer",
+   url,
+   price: "0",
+   priceCurrency: "USD",
+   availability: "https://schema.org/InStock",
+  },
   image: eventImages,
   location: {
    "@type": "Place",

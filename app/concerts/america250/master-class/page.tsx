@@ -60,6 +60,13 @@ const eventSchema = {
  performer: { "@type": "MusicGroup", name: "10th Mountain Division Band", url: "https://home.army.mil/drum/units-tenants/10th-mountain-division-band" },
  organizer: ensembleReference,
  isAccessibleForFree: true,
+ offers: {
+  "@type": "Offer",
+  url: CANONICAL_URL,
+  price: "0",
+  priceCurrency: "USD",
+  availability: "https://schema.org/InStock",
+ },
 };
 
 const breadcrumbSchema = {
